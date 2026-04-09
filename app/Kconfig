@@ -1,11 +1,14 @@
-source "Kconfig.zephyr"
-
 
 menuconfig LED_SUBSYSTEM
     bool "LED Subsystem"
     default y
 
 if LED_SUBSYSTEM
+
+config APP_HEARTBEAT_PERIOD_MS
+    int "Heartbeat period (ms)"
+    range 100 2000
+    default 500
 
 choice LED_BLINK_TIME_CHOICE
     prompt "LED blink sleep time"
@@ -58,6 +61,9 @@ config LED_CUSTOM_PATTERN
 
 endmenu
 
+
 endif # LED_ADVANCED
 
 endif # LED_SUBSYSTEM
+
+source "Kconfig.zephyr"

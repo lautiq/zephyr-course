@@ -2,9 +2,9 @@
 #include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
 
-#define LED_NODE DT_ALIAS(led0)
+#define APP_LED_NODE DT_ALIAS(app_led)
 
-static const struct gpio_dt_spec led = GPIO_DT_SPEC_GET(LED_NODE, gpios);
+static const struct gpio_dt_spec led = GPIO_DT_SPEC_GET(APP_LED_NODE, gpios);
 
 LOG_MODULE_REGISTER(main, LOG_LEVEL_INF);
 
@@ -39,7 +39,7 @@ int main(void)
         LOG_INF("LED state: %s", led_state ? "ON" : "OFF");
 #endif
 
-        k_msleep(CONFIG_LED_BLINK_TIME_MS);
+        k_msleep(CONFIG_APP_HEARTBEAT_PERIOD_MS);
     }
 
     return 0;
