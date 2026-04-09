@@ -1,15 +1,15 @@
-# Zephyr Training Environment
+# l4-task1 – Heartbeat LED (Zephyr)
 
-Welcome to the Zephyr RTOS training! This repository includes a ready-to-use
-development environment based on Zephyr 4.3.0, which you can set up in one of
-three ways:
+## Nota sobre devicetree / alias
 
----
+La consigna indica crear un alias `app-led` apuntando a `led0`.
 
-## Manual Zephyr Setup
+En esta implementación:
+- Se utiliza `app.overlay` para definir `app-led`
+- El alias `app-led` apunta al nodo LED de la placa (LD2)
 
-Follow the following guide:
-- [Getting Started Guide](https://docs.zephyrproject.org/latest/develop/getting_started/index.html#).
+En la placa NUCLEO-F401RE:
+- `led0` ya está definido en el DTS como alias de `green_led_2`
+- Por lo tanto, `app-led` referencia indirectamente ese LED
 
-Make sure to select appropriate OS and to perform all steps till
-[Build the Blinky Sample](https://docs.zephyrproject.org/latest/develop/getting_started/index.html#build-the-blinky-sample).
+No se hardcodean pines en el código C, cumpliendo con buenas prácticas de Zephyr.
