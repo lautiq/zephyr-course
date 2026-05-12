@@ -1,5 +1,4 @@
 # SPDX-License-Identifier: Apache-2.0
 
 config BOARD_MY_NUCLEO_F401RE
-    bool "My Nucleo F401RE"
-    select SOC_STM32F401XE
+	select SOC_STM32F401XE
